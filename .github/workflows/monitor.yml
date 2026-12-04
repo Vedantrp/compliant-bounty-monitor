@@ -1,0 +1,22 @@
+name: Approved-source monitor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+permissions:
+  contents: write
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run read-only monitor
+        run: python monitor.py --sources sources.json
+      - name: Save only state changes
+        run: |
+          test -d data || exit 0
+          git config user.name "approved-source-monitor[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state.json data/review-queue.json
+          git diff --cached --quiet || git commit -m "Update approved-source monitoring state"
+          git push
