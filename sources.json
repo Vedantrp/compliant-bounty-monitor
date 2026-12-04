@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "id": "hackerone-payment-policy",
+      "name": "HackerOne payment policy",
+      "url": "https://docs.hackerone.com/en/articles/8395720-payment-preferences",
+      "policy_url": "https://www.hackerone.com/terms/community",
+      "purpose": "Track payout-policy changes that could affect India eligibility.",
+      "payout": "Cash bounty after a valid, awarded report; local INR bank transfer is documented, with a current HDFC Bank exception.",
+      "country": "India",
+      "automation": "Read-only, infrequent page monitoring only. No account access, testing, or submissions.",
+      "manual_review_required": true,
+      "enabled": false
+    }
+  ]
+}
